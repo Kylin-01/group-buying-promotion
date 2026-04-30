@@ -1,0 +1,68 @@
+<div
+  id="group-buy-widget"
+  class="group-buy-widget"
+  data-product-id="{{ product.id }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-customer-id="{% if customer %}{{ customer.id }}{% endif %}"
+>
+  <div class="gb-card">
+    <div class="gb-badge">拼单优惠</div>
+
+    <h3 class="gb-title">2人成团立享95折</h3>
+
+    <p class="gb-desc">
+      发起拼单并邀请1位好友参与，拼单成功后即可获得95折优惠。
+    </p>
+
+    <div class="gb-rule">
+      <span>成团人数：2人</span>
+      <span>优惠力度：95折</span>
+      <span>有效期：24小时</span>
+    </div>
+
+    <div class="gb-email-wrap">
+      <label for="group-buy-email">邮箱</label>
+      <input
+        id="group-buy-email"
+        type="email"
+        placeholder="未登录客户请输入邮箱"
+      >
+    </div>
+
+    <button id="group-buy-create-btn" class="gb-btn" type="button">
+      发起拼单
+    </button>
+
+    <div id="group-buy-result" class="gb-result" style="display:none;">
+      <p id="group-buy-message"></p>
+
+      <input id="group-buy-share-link" class="gb-share-input" readonly>
+
+      <button id="group-buy-copy-btn" class="gb-secondary-btn" type="button">
+        复制邀请链接
+      </button>
+
+      <a
+        id="group-buy-checkout-link"
+        class="gb-checkout-link"
+        href="#"
+        style="display:none;"
+      >
+        使用95折去结账
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'group-buy.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "2人成团95折拼单",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

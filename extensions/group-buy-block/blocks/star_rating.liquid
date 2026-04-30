@@ -1,0 +1,70 @@
+{{ 'group-buy.css' | asset_url | stylesheet_tag }}
+
+<div
+  id="group-buy-widget"
+  class="group-buy-widget"
+  dir="rtl"
+  lang="ar"
+  data-product-id="{{ product.id }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+>
+  <div class="gb-card">
+    <div class="gb-badge">مزايا الشراء الجماعي</div>
+
+    <h3 class="gb-title">
+      انضمي مع صديقة واحدة واستمتعي بخصم حصري 5٪
+    </h3>
+
+    <p class="gb-desc">
+      ابدئي الشراء الجماعي وشاركي رابط الدعوة مع صديقة، وعند اكتمال المجموعة ستحصلان على خصم 5٪.
+    </p>
+
+    <div class="gb-rule">
+      <span>عدد المشاركات المطلوب: شخصان</span>
+      <span>قيمة الخصم: 5٪</span>
+      <span>مدة الصلاحية: 24 ساعة</span>
+    </div>
+
+    <div class="gb-email-wrap">
+      <label for="group-buy-email">البريد الإلكتروني</label>
+      <input
+        id="group-buy-email"
+        type="email"
+        placeholder="أدخلي بريدك الإلكتروني"
+      >
+    </div>
+
+    <button id="group-buy-create-btn" class="gb-btn" type="button">
+      ابدئي الشراء الجماعي
+    </button>
+
+    <div id="group-buy-result" class="gb-result" style="display:none;">
+      <p id="group-buy-message"></p>
+
+      <input id="group-buy-share-link" class="gb-share-input" readonly>
+
+      <button id="group-buy-copy-btn" class="gb-secondary-btn" type="button">
+        نسخ رابط الدعوة
+      </button>
+
+      <a
+        id="group-buy-checkout-link"
+        class="gb-checkout-link"
+        href="#"
+        style="display:none;"
+      >
+        استخدمي خصم 5٪ لإتمام الطلب
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'group-buy.js' | asset_url }}?v=20260429-formal-1" defer></script>
+
+{% schema %}
+{
+  "name": "خصم الشراء الجماعي 5٪",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}
